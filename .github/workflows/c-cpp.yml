@@ -1,4 +1,4 @@
-name: C/C++ CI
+name: Build Windows DLL
 
 on:
   push:
@@ -8,10 +8,21 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
-    - name: make
+
+    - name: Installer MinGW-w64 (32-bit)
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gcc-mingw-w64-i686
+
+    - name: Compiler mvci32.dll
       run: make
+
+    - name: Sauvegarder le fichier mvci32.dll généré
+      uses: actions/upload-artifact@v4
+      with:
+        name: mvci32-dll
+        path: mvci32.dll
